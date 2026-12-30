@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light" data-title-fr="BI Agent Investigator : la démo" data-title-en="BI Agent Investigator: the demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>BI Agent Investigator : la démo</title>
+<meta name="description" content="Démo interactive : douze mois de ventes à examiner, avec les preuves de chaque constat et les cas où la marge ne peut pas être calculée. Données fictives.">
+<link rel="icon" href="socle/favicon.svg" type="image/svg+xml">
+<script src="socle/prefs.js"></script>
+<link rel="stylesheet" href="socle/socle.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cnanaj-wq.github.io/">Cédric NANA</a>
+    <nav data-label-fr="Sections de la démo" data-label-en="Demo sections">
+      <a href="#enquete"><span lang="fr">Enquête</span><span lang="en">Investigation</span></a>
+      <a href="#ecart"><span lang="fr">Écart</span><span lang="en">Gap</span></a>
+      <a href="#agent"><span lang="fr">Agent</span><span lang="en">Agent</span></a>
+      <a href="#limites"><span lang="fr">Limites</span><span lang="en">Limits</span></a>
+    </nav>
+    <button class="tool" type="button" data-theme-bouton data-label-fr="Changer entre thème clair et sombre" data-label-en="Switch between light and dark theme"><span lang="fr">Thème</span><span lang="en">Theme</span></button>
+    <button class="tool" type="button" data-langue><span lang="fr">English</span><span lang="en">Français</span></button>
+  </div>
+</header>
+
+<div class="nature"><p class="wrap">
+  <span lang="fr">Données fictives. Aucun agent d'IA ne tourne sur cette page : les constats suivent des règles fixes.</span>
+  <span lang="en">Fictional data. No AI agent runs on this page: the findings follow fixed rules.</span>
+</p></div>
+
+<main id="contenu">
+<section id="enquete">
+  <div class="wrap">
+    <h1><span lang="fr">Les ventes montent de 29 %. Pourquoi la marge disparaît-elle ?</span><span lang="en">Sales are up 29%. Why has the margin disappeared?</span></h1>
+    <p class="lead"><span lang="fr">Choisissez un mois. La page le compare au même mois de l'année précédente, montre ce qui a changé et dit ce que les chiffres ne prouvent pas.</span><span lang="en">Choose a month. The page compares it with the same month a year earlier, shows what changed and says what the figures do not prove.</span></p>
+    <noscript><p>Cette démo a besoin de JavaScript. Les règles de calcul sont décrites dans le fichier docs/KPI.md du dépôt.</p></noscript>
+    <fieldset class="choix jeux" id="jeux"><legend><span lang="fr">Données disponibles</span><span lang="en">Available data</span></legend></fieldset>
+    <fieldset class="choix graphe" id="mois"><legend><span lang="fr">Chiffre d'affaires net par mois</span><span lang="en">Net sales by month</span></legend></fieldset>
+    <p class="legende"><span class="cle"><i class="repere examiner"></i><span lang="fr">Mois à examiner</span><span lang="en">Month to examine</span></span><span class="cle"><i class="repere"></i><span lang="fr">Même mois de l'année précédente</span><span lang="en">Same month a year earlier</span></span></p>
+    <div class="constat">
+      <div aria-live="polite">
+        <h2 class="petit" id="titre"></h2>
+        <p id="texte"></p>
+        <div id="reserve"></div>
+      </div>
+      <div class="defile"><table id="preuves">
+        <thead><tr>
+          <th scope="col"><span lang="fr">Mesure</span><span lang="en">Measure</span></th>
+          <th scope="col" class="n" id="colAvant"></th>
+          <th scope="col" class="n" id="colMois"></th>
+        </tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="ecart">
+  <div class="wrap">
+    <h2 id="titreEcart"></h2>
+    <p class="lead"><span lang="fr">Chaque découpage explique le même écart total. Ces vues ne s'additionnent pas entre elles, et une contribution n'est pas une cause.</span><span lang="en">Each breakdown explains the same total gap. These views do not add up with one another, and a contribution is not a cause.</span></p>
+    <fieldset class="choix ligne" id="axes"><legend><span lang="fr">Découper par</span><span lang="en">Break down by</span></legend></fieldset>
+    <ul class="contributions" id="contributions"></ul>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="wrap">
+    <h2><span lang="fr">Un agent qui enquête, mais ne calcule pas</span><span lang="en">An agent that investigates but does not calculate</span></h2>
+    <p class="lead"><span lang="fr">Dans le projet, Qlik Sense calcule les chiffres. L'agent choisira les questions à poser, et une personne décidera des suites.</span><span lang="en">In this project, Qlik Sense calculates the figures. The agent will choose which questions to ask, and a person will decide what to do next.</span></p>
+    <ul class="limites">
+      <li><span lang="fr">L'agent n'aura que trois outils de lecture : le catalogue des mesures, le contrôle du chargement et une requête par période.</span><span lang="en">The agent will only have three read tools: the list of measures, the load check and a query by period.</span></li>
+      <li><span lang="fr">Il ne peut pas écrire sa propre formule. Les mesures autorisées sont fixées à l'avance.</span><span lang="en">It cannot write its own formula. The allowed measures are set in advance.</span></li>
+      <li><span lang="fr">Si un seul coût manque, la marge renvoyée est vide. Elle n'est jamais remplacée par zéro.</span><span lang="en">If a single cost is missing, the margin returned is empty. It is never replaced with zero.</span></li>
+      <li><span lang="fr">Chaque réponse porte un identifiant, pour retrouver la requête exacte et son résultat.</span><span lang="en">Every answer carries an identifier, so the exact query and its result can be found again.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <h2><span lang="fr">Où en est le projet</span><span lang="en">Where the project stands</span></h2>
+    <ul class="limites">
+      <li><span lang="fr">Les données, les règles de calcul, les scripts Qlik et les outils de lecture sont écrits.</span><span lang="en">The data, calculation rules, Qlik scripts and read tools are written.</span></li>
+      <li><span lang="fr">Le modèle d'IA n'est pas encore branché. Aucun résultat d'agent n'est présenté ici.</span><span lang="en">The AI model is not connected yet. No agent result is shown here.</span></li>
+      <li><span lang="fr">Les chiffres de cette page sont calculés en Python. Pour les données complètes, ils retrouvent au centime le contrôle du projet sur 36 mois.</span><span lang="en">The figures on this page are calculated in Python. For the complete data, they match the project's control file to the cent over 36 months.</span></li>
+      <li><span lang="fr">Un mois est signalé si la remise ou le coût monte d'au moins 5 points, si une commande pèse au moins 10 % des ventes, ou si les retours doublent et dépassent 15 unités. Ces seuils sont propres à cette page.</span><span lang="en">A month is flagged if the discount or the cost rises by at least 5 points, if one order makes up at least 10% of sales, or if returns double and exceed 15 units. These thresholds are specific to this page.</span></li>
+      <li><span lang="fr">Les anomalies ont été placées exprès dans les données. Les quatre mois signalés ne disent rien de la fréquence réelle de tels cas.</span><span lang="en">The anomalies were placed in the data on purpose. The four flagged months say nothing about how often such cases really occur.</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-ink" href="https://github.com/cnanaj-wq/bi-agent-investigator"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span></a>
+      <a class="btn" href="https://cnanaj-wq.github.io/#projets"><span lang="fr">Voir les autres projets</span><span lang="en">See the other projects</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="wrap"><p>
+  <span lang="fr">Cédric NANA, consultant senior BI &amp; Data. Démonstration réalisée sur des données synthétiques.</span>
+  <span lang="en">Cédric NANA, senior BI &amp; Data consultant. Demonstration built on synthetic data.</span>
+</p></div></footer>
+
+<script src="socle/vendor/motion.js"></script>
+<script src="socle/socle.js"></script>
+<script src="donnees.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

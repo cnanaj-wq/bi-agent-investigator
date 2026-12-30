@@ -1,0 +1,57 @@
+/* Styles propres à cette démo : ventes par mois, preuves et contributions à l'écart. */
+h1 { max-width: 26ch; }
+.petit { font-size: var(--t-l); }
+.jeux, .ligne { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); margin-top: var(--s5); }
+.jeux legend, .ligne legend { float: left; width: 100%; }
+
+.graphe { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s6); }
+.graphe legend { float: left; grid-column: 1 / -1; }
+.graphe label { position: relative; display: block; min-height: 0; padding: 0 0 var(--s1); text-align: center; font-size: var(--t-s); }
+.graphe label:has(input:checked) { box-shadow: inset 0 -3px 0 var(--sel); }
+.graphe input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; transform: none; }
+.graphe label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.zone { position: relative; display: block; height: 170px; margin: 0 12% var(--s2); border-bottom: 1px solid var(--card-line); }
+.zone i { position: absolute; inset: auto 0 0; background: var(--card-line); border-radius: 3px 3px 0 0; transform-origin: bottom; }
+.signale .zone i { background: var(--warn); }
+.graphe label:has(input:checked) .zone i { background: var(--sel); }
+.zone b { position: absolute; left: -14%; right: -14%; height: 3px; background: var(--ink); }
+.legende { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s5); margin-top: var(--s4); color: var(--muted); font-size: var(--t-s); }
+.cle { display: inline-flex; align-items: center; gap: var(--s3); }
+.repere { width: 22px; height: 3px; background: var(--ink); flex: none; }
+.examiner { width: 14px; height: 14px; border-radius: 3px; background: var(--warn); }
+
+.constat { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--s7); margin-top: var(--s6); padding-top: var(--s6); border-top: 1px solid var(--line); align-items: start; }
+.constat p { margin-top: var(--s3); }
+.constat .defile { margin-top: 0; }
+#reserve h3 { margin: var(--s5) 0 0; font-size: var(--t-m); }
+#reserve p { margin-top: var(--s2); }
+#preuves th[scope="row"] { font-weight: 400; }
+#preuves small { display: block; color: var(--warn); font-weight: 600; font-size: var(--t-xs); }
+[data-theme="light"] #preuves small { color: #8a5605; }
+#preuves .signal td:last-child { font-weight: 600; }
+.mot { color: var(--muted); }
+
+.contributions { list-style: none; margin: var(--s5) 0 0; padding: 0; }
+.contributions li { display: grid; grid-template-columns: 11rem 1fr 8rem; gap: var(--s4); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.contributions .barre { position: relative; height: 22px; }
+.contributions .barre::before { content: ""; position: absolute; left: var(--zero); top: -8px; bottom: -8px; width: 1px; background: var(--card-line); }
+.contributions .barre i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--ink-2); }
+.contributions .moins .barre i { background: var(--ko); }
+.contributions .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contributions .total { font-weight: 600; border-bottom: 0; }
+
+.limites { max-width: 68ch; padding-left: 1.2em; margin: var(--s5) 0 0; }
+.limites li + li { margin-top: var(--s3); }
+
+@media (max-width: 860px) {
+  .constat { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+}
+@media (max-width: 620px) {
+  .graphe { gap: 2px; }
+  .graphe label { font-size: var(--t-xs); }
+  .zone { height: 130px; }
+  .contributions li { grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); }
+  .contributions .barre { grid-column: 1 / -1; order: 3; }
+  #preuves th, #preuves td { padding-right: var(--s2); }
+  #preuves td.mot { white-space: normal; }
+}
